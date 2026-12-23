@@ -15,7 +15,7 @@ node serve.mjs
 
 Open http://localhost:8790. The fictional school and help-desk sites run at ports 8791 and 8792. Pick “Form requires a birth certificate,” review and download the note, then try “School lists another way to ask.” No AI key is needed for the guided check. The optional chat uses a visitor-supplied provider key; do not enter family information.
 
-The guided check reads public snapshots. Each publisher also exports a read-only browser agent network and an action bridge. The law is linked to India Code; publisher outputs are fictional, not legal advice or real service listings. For a local smoke test, run `node browser.cjs` with Playwright and Chromium installed while the site is running.
+The guided check reads public snapshots. Each publisher also exports a read-only browser agent network and an action bridge. The law is linked directly to Section 14 in the Department of School Education and Literacy copy of the Act; publisher outputs are fictional, not legal advice or real service listings. For a local smoke test, run `node browser.cjs` with Playwright and Chromium installed while the site is running.
 
 ## Publish the demo
 

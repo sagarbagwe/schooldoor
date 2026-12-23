@@ -1,4 +1,4 @@
-export const law={section:'Section 14(2), Right of Children to Free and Compulsory Education Act, 2009',quote:'No child shall be denied admission in a school for lack of age proof.',url:'https://www.indiacode.nic.in/handle/123456789/2086?view_type=browse'};
+export const law={section:'Section 14(2), Right of Children to Free and Compulsory Education Act, 2009',quote:'No child shall be denied admission in a school for lack of age proof.',url:'https://www.dsel-education.gov.in/static/uploads/2025/09/ee3cf9ae4ddbc3d0582e98f050290edc.pdf#page=8'};
 export function assess(choices, school, help){
  if(choices.stage!=='elementary')return {kind:'scope',title:'Outside this demo’s scope',text:'This check covers elementary admission in India. Ask the school or local education authority about your situation.'};
  if(choices.proof!=='missing')return {kind:'scope',title:'No missing age proof reported',text:'This demo does not verify documents or determine admission eligibility.'};
