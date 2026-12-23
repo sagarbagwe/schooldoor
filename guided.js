@@ -2,6 +2,8 @@ import { Engine } from './runtime/index.js';
 import { sites, verifiedRecord } from './app.js';
 import { assess } from './rules.mjs';
 
+// The reference runtime uses the sanitized full URL path as the model tool name.
+const peerTool=(role)=>new URL(`${role}_network`,sites[role]).pathname.replace(/[^A-Za-z0-9_]/g,'_').replace(/^_+/,'').slice(0,60);
 const scenarios = new Set(['blocked','alternate','unavailable']);
 const parse = text => {try{return JSON.parse(text);}catch{return null;}};
 const answer = content => ({content:JSON.stringify(content),toolCalls:[]});
@@ -25,7 +27,7 @@ class GuidedEngine extends Engine {
         if(!choices || !scenarios.has(choices.scenario) || choices.stage!=='elementary' || choices.proof!=='missing')return answer({status:'invalid'});
         if(!outcomes.length){
           const requested=[];
-          for(const [tool,scenario] of [['school_network',choices.scenario],['help_network','general']]) {
+          for(const [tool,scenario] of [[peerTool('school'),choices.scenario],[peerTool('help'),'general']]) {
             if(!names.has(tool))throw Error('The published peer tools are unavailable.');
             requested.push(call(tool,{request:scenario}));
           }
@@ -59,7 +61,7 @@ export async function guidedCheck(choices) {
     return [new URL(sites.school),new URL(sites.help)].some(u=>host===u.host||host===u.hostname||host===u.origin) ? 'allow':'decline';
   };
   const raw=parse(await engine.run(JSON.stringify(choices))) || {};
-  const school=verifiedRecord(raw.school_network,'school',choices.scenario);
-  const help=verifiedRecord(raw.help_network,'help','general');
+  const school=verifiedRecord(raw[peerTool('school')],'school',choices.scenario);
+  const help=verifiedRecord(raw[peerTool('help')],'help','general');
   return {...assess(choices,school,help),mode:'agent'};
 }
