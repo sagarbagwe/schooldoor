@@ -24,6 +24,8 @@ jobs:
           git -C ../repairroute-upstream remote add origin https://github.com/cognizant-ai-labs/agentic-web.git
           git -C ../repairroute-upstream fetch --depth 1 origin 6d14439f0e3c311e83b48ed84ba0fb6fae1d0fb4
           git -C ../repairroute-upstream checkout --detach FETCH_HEAD
+      - name: Test the admission decision rules
+        run: npm test
       - name: Build the static demo
         run: node pages.mjs "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
